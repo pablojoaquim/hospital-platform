@@ -1,0 +1,14 @@
+{
+  "name": "hospital-platform",
+  "version": "0.0.0-sdd",
+  "private": true,
+  "description": "Hospital Management & Patient Flow Platform — SDD baseline (application workspaces added in milestone M0/E01).",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "sdd:build": "node scripts/build-backlog.cjs",
+    "sdd:validate": "node scripts/validate-sdd.cjs",
+    "sdd:status": "node scripts/update-task.cjs"
+  }
+}
