@@ -1,0 +1,20 @@
+{
+  "name": "@hmp/domain",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Pure domain base types: branded identifiers, Result and domain error primitives (zero runtime I/O).",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint --config ../../eslint.config.mjs ."
+  },
+  "devDependencies": {
+    "@hmp/config": "workspace:*"
+  }
+}

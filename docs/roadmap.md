@@ -8,7 +8,7 @@ Milestones are delivered in order. An epic has exactly one home milestone; tasks
 
 | Milestone | Title | TDD phase | Depends on | Epics | Tasks | Done | Exit criteria | Demo |
 |---|---|---|---|---:|---:|---:|---|---|
-| M0 | Build Readiness & SDD Approval | Pre-Phase 1 (build readiness gate) | — | 1 | 8 | 1 | Manager approves SDD package; monorepo/tooling/CI/local Docker skeleton boots cleanly | Run `npm run sdd:validate`, `docker compose up` local skeleton with Postgres/Redis/Keycloak/MinIO healthy, CI green on empty-module skeleton |
+| M0 | Build Readiness & SDD Approval | Pre-Phase 1 (build readiness gate) | — | 1 | 8 | 2 | Manager approves SDD package; monorepo/tooling/CI/local Docker skeleton boots cleanly | Run `npm run sdd:validate`, `docker compose up` local skeleton with Postgres/Redis/Keycloak/MinIO healthy, CI green on empty-module skeleton |
 | M1 | Foundation — Tenancy, Security & Reliability Core | Phase 1 — Foundation | `M0` | 2 | 17 | 0 | Authenticated tenant-scoped request and tested RLS | Provision two tenants via platform API, log in with Keycloak OIDC, prove tenant-scoped request + RLS isolation + outbox publish/requeue + Redis-degraded readiness |
 | M2 | Organization — Hospitals, Users & Professionals | Phase 2 — Organization | `M1` | 2 | 12 | 0 | Tenant can configure its operational structure | Tenant admin creates hospital → site → sector → room chain, invites users and assigns roles, registers professionals, specialties and sector assignments |
 | M3 | Patient Identity — Global Identity & Local Patients | Phase 3 — Patient identity | `M2` | 2 | 16 | 0 | New, matched, and ambiguous identity flows verified | Register new patient, match existing identity (with cross-tenant flag behavior demonstrated on synthetic data), handle ambiguous case to steward review, search local patients safely |
@@ -26,7 +26,7 @@ Milestones are delivered in order. An epic has exactly one home milestone; tasks
 
 | Epic | Title | Tasks | Done | Spec | Plan | ADRs | Business decisions |
 |---|---|---:|---:|---|---|---|---|
-| E01 | Engineering baseline, SDD governance & local platform | 8 | 1 | [`specs/01-engineering-baseline/spec.md`](../specs/01-engineering-baseline/spec.md) | [`specs/01-engineering-baseline/plan.md`](../specs/01-engineering-baseline/plan.md) | `ADR-001`, `ADR-002`, `ADR-003`, `ADR-004`, `ADR-005`, `ADR-006`, `ADR-017`, `ADR-026`, `ADR-027` | `BD-11`, `BD-12` |
+| E01 | Engineering baseline, SDD governance & local platform | 8 | 2 | [`specs/01-engineering-baseline/spec.md`](../specs/01-engineering-baseline/spec.md) | [`specs/01-engineering-baseline/plan.md`](../specs/01-engineering-baseline/plan.md) | `ADR-001`, `ADR-002`, `ADR-003`, `ADR-004`, `ADR-005`, `ADR-006`, `ADR-017`, `ADR-026`, `ADR-027` | `BD-11`, `BD-12` |
 
 ### M1 — Foundation — Tenancy, Security & Reliability Core
 

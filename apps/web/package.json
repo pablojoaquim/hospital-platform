@@ -1,0 +1,14 @@
+{
+  "name": "@hmp/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Staff and administration SPA (Vite + React shell added in E01-T07).",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint --config ../../eslint.config.mjs ."
+  },
+  "devDependencies": {
+    "@hmp/config": "workspace:*"
+  }
+}

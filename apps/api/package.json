@@ -1,0 +1,14 @@
+{
+  "name": "@hmp/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Deployment package for API, WebSocket and Worker entrypoints (thin launchers added in E01-T03/E01-T07).",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint --config ../../eslint.config.mjs ."
+  },
+  "devDependencies": {
+    "@hmp/config": "workspace:*"
+  }
+}

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+build/
+coverage/
+pnpm-lock.yaml
+docs/
+specs/
+backlog/
+scripts/
+README.md
+AGENTS.md
+CONSTITUTION.md

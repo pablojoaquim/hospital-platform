@@ -699,7 +699,7 @@
       "title": "Initialize pnpm monorepo, strict TypeScript, shared packages & boundary ESLint",
       "description": "After manager coding approval: create pnpm-workspace.yaml, package.json workspace scripts, tsconfig bases, packages/{config,domain,contracts,ui} base exports, ESLint module-boundary rules, Prettier, and negative boundary lint test.",
       "type": "feature",
-      "status": "todo",
+      "status": "done",
       "dependsOn": [
         "E01-T01"
       ],
@@ -723,7 +723,9 @@
       "e2eScenarios": [],
       "nfrRefs": [
         "NFR-008"
-      ]
+      ],
+      "evidence": "packages/config, packages/domain, packages/contracts, packages/ui + minimal apps shells + pnpm-workspace/lockfile committed; clean-copy verification: pnpm install --frozen-lockfile, pnpm -r typecheck, pnpm lint, pnpm test:unit (6 files, 34 passed) all exit 0; tests/lint/module-boundaries.test.ts proves tests/lint/boundary-violation.fixture.ts fails boundaries/no-private-module-import while index.ts import passes; tests/unit/monorepo/workspace-layout.test.ts asserts zero fastify/@prisma/client/react deps in domain/contracts",
+      "completedAt": "2026-12-29T19:27:00.242Z"
     },
     {
       "id": "E01-T03",

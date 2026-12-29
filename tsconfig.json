@@ -1,0 +1,11 @@
+{
+  "extends": "./packages/config/tsconfig/base.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["tests/**/*.ts", "src/**/*.ts", "vitest.config.ts"],
+  "exclude": ["tests/lint/**/*.fixture.ts", "node_modules", "dist"]
+}

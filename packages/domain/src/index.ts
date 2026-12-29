@@ -1,0 +1,30 @@
+export type {
+  AppointmentId,
+  Brand,
+  CareEpisodeId,
+  ConsultationId,
+  DisplayDeviceId,
+  GlobalPatientId,
+  ProfessionalId,
+  QueueEntryId,
+  QueueId,
+  RoomId,
+  SectorId,
+  TenantId,
+  TenantPatientId,
+  TriageAssessmentId,
+  UserId,
+  Uuid,
+} from './ids.js';
+export { createDomainError, isDomainError, type DomainError } from './errors.js';
+export {
+  err,
+  flatMapResult,
+  isErr,
+  isOk,
+  mapResult,
+  ok,
+  type Err,
+  type Ok,
+  type Result,
+} from './result.js';
