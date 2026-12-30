@@ -8,7 +8,7 @@ Backlog contains only **Milestones → Epics → Tasks**. Every task belongs to 
 
 | Milestone | Epics | Tasks | Done | In progress | Todo | Blocked |
 |---|---:|---:|---:|---:|---:|---:|
-| M0 — Build Readiness & SDD Approval | 1 | 8 | 2 | 0 | 6 | 0 |
+| M0 — Build Readiness & SDD Approval | 1 | 8 | 3 | 0 | 5 | 0 |
 | M1 — Foundation — Tenancy, Security & Reliability Core | 2 | 17 | 0 | 0 | 17 | 0 |
 | M2 — Organization — Hospitals, Users & Professionals | 2 | 12 | 0 | 0 | 12 | 0 |
 | M3 — Patient Identity — Global Identity & Local Patients | 2 | 16 | 0 | 0 | 16 | 0 |
@@ -19,7 +19,7 @@ Backlog contains only **Milestones → Epics → Tasks**. Every task belongs to 
 | M8 — Displays — Realtime Public Calling & Recovery | 1 | 8 | 0 | 0 | 8 | 0 |
 | M9 — Scheduling — Appointments & Availability | 1 | 9 | 0 | 0 | 9 | 0 |
 | M10 — Production Readiness — Reports, Observability, Cloud & Release | 3 | 24 | 0 | 0 | 24 | 0 |
-| **Total** | **17** | **132** | **2** | **0** | **130** | **0** |
+| **Total** | **17** | **132** | **3** | **0** | **129** | **0** |
 
 ## Tasks by milestone
 
@@ -33,7 +33,7 @@ Backlog contains only **Milestones → Epics → Tasks**. Every task belongs to 
 
 - **Home milestone:** M0
 - **Spec:** [`specs/01-engineering-baseline/spec.md`](../specs/01-engineering-baseline/spec.md) | **Plan:** [`specs/01-engineering-baseline/plan.md`](../specs/01-engineering-baseline/plan.md)
-- **Tasks:** 8 (2 done, 0 in progress, 6 todo, 0 blocked)
+- **Tasks:** 8 (3 done, 0 in progress, 5 todo, 0 blocked)
 - **ADRs:** `ADR-001`, `ADR-002`, `ADR-003`, `ADR-004`, `ADR-005`, `ADR-006`, `ADR-017`, `ADR-026`, `ADR-027`
 - **Business decisions:** `BD-11`, `BD-12`
 
@@ -41,7 +41,7 @@ Backlog contains only **Milestones → Epics → Tasks**. Every task belongs to 
 |---|---|---|---|---:|---|---|---|
 | `E01-T01` | SDD baseline, ADRs, domain designs, runbooks, epic specs & validated backlog | docs | done | 4 | — | `E01-FR-01`, `E01-FR-07` | All 30 ADR files exist with required sections and are indexed in docs/ADR/README.md; All 17 spec.md and 17 plan.md exist with bi-directional FR/task links; node scripts/validate-sdd.cjs and node scripts/build-backlog.cjs --check exit 0 |
 | `E01-T02` | Initialize pnpm monorepo, strict TypeScript, shared packages & boundary ESLint | feature | done | 2 | `E01-T01` | `E01-FR-01`, `E01-FR-05` | `pnpm install --frozen-lockfile`, `pnpm -r typecheck`, and `pnpm lint` pass on clean checkout; Negative fixture importing another module's internal path fails ESLint in automated test; packages/domain and packages/contracts package.json have zero dependencies on fastify, @prisma/client, react |
-| `E01-T03` | Process skeletons (API, WebSocket, Worker), env validation & graceful shutdown | backend | todo | 2 | `E01-T02` | `E01-FR-02` | `vitest run tests/integration/processes/health-skeleton.test.ts` passes (API `/health/live` 200 envelope; SIGTERM closes server cleanly within 5 s); Boot with missing required env var exits non-zero before listening and logs variable name only (no value); WebSocket (3002) and Worker (3003) expose minimal `/health/live` HTTP 200 |
+| `E01-T03` | Process skeletons (API, WebSocket, Worker), env validation & graceful shutdown | backend | done | 2 | `E01-T02` | `E01-FR-02` | `vitest run tests/integration/processes/health-skeleton.test.ts` passes (API `/health/live` 200 envelope; SIGTERM closes server cleanly within 5 s); Boot with missing required env var exits non-zero before listening and logs variable name only (no value); WebSocket (3002) and Worker (3003) expose minimal `/health/live` HTTP 200 |
 | `E01-T04` | Role bootstrap SQL, Prisma wiring, migration safety checker & OpenAPI generator script | database | todo | 2 | `E01-T03` | `E01-FR-03`, `E01-FR-05` | `00_roles.sql` applied twice against postgres:17 succeeds and `app_runtime` has `rolbypassrls=false`, `rolsuper=false`; `node scripts/check-migration-safety.mjs` passes repo migrations and fails unsafe fixture SQL in tests/unit/scripts/migration-safety.test.ts; `node scripts/generate-openapi.mjs --check` passes on freshly generated docs/openapi/openapi.json |
 | `E01-T05` | Local Docker Compose stack (Postgres 17, Redis 7, Keycloak 26 realm, MinIO) & README runbook | devops | todo | 2 | `E01-T04` | `E01-FR-04`, `E01-FR-07` | `docker compose up -d postgres redis keycloak minio` followed by health checks reports all 4 services healthy within 90 s (Docker Desktop running); OIDC discovery `http://localhost:8180/realms/hmp-local/.well-known/openid-configuration` returns 200 with `code_challenge_methods_supported` containing `S256`; MinIO bucket `hmp-exports-local` exists and anonymous GET returns 403; all Compose DB/cache ports bound to 127.0.0.1 |
 | `E01-T06` | Test harness: Vitest projects, Testcontainers PG/Redis, runtime-role guard, Playwright & axe | test | todo | 3 | `E01-T05`, `E01-T04` | `E01-FR-06` | `pnpm test:unit` and `pnpm test:integration` pass locally with Docker running; Testcontainers global setup asserts `assertRuntimeRole` rejects `migration_owner`/superuser connections and accepts `app_runtime` (`current_user = app_runtime`); `pnpm test:e2e -- smoke-shell` passes in Chromium with 0 axe critical/serious violations |

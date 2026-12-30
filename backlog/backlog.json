@@ -734,7 +734,7 @@
       "title": "Process skeletons (API, WebSocket, Worker), env validation & graceful shutdown",
       "description": "Implement src/processes/{api,websocket,worker} and thin apps/api entry point, Zod env validation in packages/config, helmet/CORS/no-store headers, `/health/live` and `/health/ready` skeleton handlers, graceful SIGTERM shutdown.",
       "type": "backend",
-      "status": "todo",
+      "status": "done",
       "dependsOn": [
         "E01-T02"
       ],
@@ -757,7 +757,9 @@
         "NFR-001",
         "NFR-007",
         "NFR-008"
-      ]
+      ],
+      "evidence": "clean-copy verification: pnpm install --frozen-lockfile, pnpm -r typecheck, pnpm lint exit 0; tests/integration/processes/health-skeleton.test.ts (5 tests) passes: apps/api thin entrypoint serves /health/live + /health/ready 200 with CSP/CORS/no-store/X-Request-Id, graceful shutdown code 0 <5s, missing/invalid env exits non-zero before listening and logs variable name without value; WebSocket default :3002 and Worker :3003 serve /health/live 200 and shut down cleanly; full pnpm test 8 files / 43 tests pass",
+      "completedAt": "2026-12-30T12:45:06.063Z"
     },
     {
       "id": "E01-T04",

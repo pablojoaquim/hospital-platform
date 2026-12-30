@@ -19,7 +19,17 @@
     "format:check": "prettier --check .",
     "typecheck": "tsc -p tsconfig.json --noEmit && pnpm -r --if-present run typecheck",
     "test": "vitest run",
-    "test:unit": "vitest run tests/unit tests/lint"
+    "test:unit": "vitest run tests/unit tests/lint",
+    "test:integration": "vitest run tests/integration",
+    "dev:api": "tsx src/processes/api/main.ts",
+    "dev:websocket": "tsx src/processes/websocket/main.ts",
+    "dev:worker": "tsx src/processes/worker/main.ts"
+  },
+  "dependencies": {
+    "@fastify/cors": "11.4.3",
+    "@fastify/helmet": "13.2.1",
+    "fastify": "5.12.10",
+    "fastify-type-provider-zod": "7.0.0"
   },
   "devDependencies": {
     "@hmp/config": "workspace:*",
@@ -28,6 +38,7 @@
     "@types/node": "24.19.5",
     "eslint": "9.39.5",
     "prettier": "3.10.3",
+    "tsx": "4.23.18",
     "typescript": "5.9.3",
     "vitest": "4.1.12",
     "zod": "4.6.7"
